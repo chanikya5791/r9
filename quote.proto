@@ -1,0 +1,12 @@
+syntax = "proto3";
+package quote.v1;
+option go_package = "example.com/shoplite/quote/pb";
+service QuoteService { rpc GetQuote(QuoteRequest) returns (QuoteResponse); }
+message QuoteRequest { string sku = 1; int32 quantity = 2; }
+message QuoteResponse {
+  string sku = 1;
+  int32 quantity = 2;
+  int32 unit_price_cents = 3;
+  int32 total_cents = 4;
+  string currency = 5;
+}
